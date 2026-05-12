@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento via PIX - Receita Federal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- jQuery para a requisição AJAX -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        @media print { .no-print { display: none !important; } }
+        .hidden-darf { position: absolute; left: -9999px; top: -9999px; visibility: hidden; }
+        .darf-document { width: 210mm; min-height: 297mm; margin: 0 auto; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.1 ); }
+        @page { size: A4; margin: 0; }
+        
+        
+        #toast-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            opacity: 0;
+            visibility: hidden;
+        }
+        #toast-notification.show {
+            transform: translate(-50%, -20px);
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+    
+    <script>
+  window.googlePixelId = "68cf01842072cd92523cb1f0";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf14f57e59baa4bfa823c0";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+<script>
+  window.googlePixelId = "68cf15227508786992c26447";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf155bf73a5ec19a8b7090";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf15c1d24a1f195565500a";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf15f99f0c654791366a26";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf16407e59baa4bfad5ee5";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf3d99eebe9df3b06eb001";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+      <header class="bg-white border-b border-gray-200 no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
+            <div class="flex items-center overflow-hidden">
+                <a class="flex items-center flex-shrink-0" href="/"><img src="https://www.gov.br/++theme++padrao_govbr/img/govbr-logo-large.png" alt="gov.br" class="h-5 sm:h-6"></a>
+                <div class="ml-2 pl-2 sm:ml-4 sm:pl-4 border-l border-gray-300 min-w-0">
+                    <h1 class="text-xs sm:text-sm font-medium text-gray-900">Meu Imposto de Renda</h1>
+                    <p class="text-xs text-gray-600">Receita Federal</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                  
+                    <div id="header-iniciais" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-semibold text-sm">--</div>
+                </div>
+        </div>
+    </header>
+    
+   
+    <!-- Timer Bar -->
+    <div class="bg-red-600 text-white py-3 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-center space-x-2">
+                               <span class="text-lg">⏳</span>
+
+                <span class="font-medium">Tempo restante para pagamento: <span id="countdown">15:00</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="text-center mb-8">
+            <div class="flex items-center justify-center space-x-2 mb-2">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <h1 class="text-2xl font-bold text-gray-900">Pagamento via PIX</h1>
+            </div>
+            <p class="text-gray-600">Ministério da Economia - Secretaria da Receita Federal do Brasil</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">DADOS DO CONTRIBUINTE</h2>
+                <div class="space-y-3">
+                    <div><label class="text-sm font-medium text-gray-500">Nome</label><p id="contributor-nome" class="text-gray-900 font-medium">Carregando...</p></div>
+                    <div><label class="text-sm font-medium text-gray-500">CPF</label><p id="contributor-cpf" class="text-gray-900 font-medium">...</p></div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">INFORMAÇÕES DO PAGAMENTO</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div><label class="text-sm font-medium text-gray-500">Nº da Infração</label><p class="text-gray-900 font-medium">RF710056</p></div>
+                    <div><label class="text-sm font-medium text-gray-500">Valor Total</label><p id="valor-total" class="text-blue-600 font-bold text-lg">R$ 161,39</p></div>
+                    <div><label class="text-sm font-medium text-gray-500">Vencimento</label><p id="vencimento-data" class="text-red-600 font-medium">...</p></div>
+                    <div><label class="text-sm font-medium text-gray-500">Status</label><p class="text-gray-900 font-medium">Aguardando pagamento</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-6">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><rect x="7" y="7" width="3" height="3"></rect><rect x="14" y="7" width="3" height="3"></rect><rect x="7" y="14" width="3" height="3"></rect><rect x="14" y="14" width="3" height="3"></rect></svg>
+                    <h2 class="text-xl font-semibold text-gray-900">QR Code para Pagamento</h2>
+                </div>
+                <div class="flex justify-center mb-6">
+                    <div class="bg-white p-4 rounded-lg border-2 border-gray-200">
+                        <div id="qrcode" class="w-48 h-48 flex items-center justify-center text-gray-400">Carregando...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-8">
+            <div class="flex items-center space-x-2 mb-4">
+                <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <h3 class="font-semibold text-gray-900">Código PIX Copia e Cola</h3>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="pixCode" value="Gerando código PIX..." readonly class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-sm font-mono">
+                <!-- Botão agora ocupa a largura total e tem um novo ícone -->
+                <button id="copy-button" onclick="copyPixCode( )" class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-semibold">
+                    <!-- AJUSTE 3: Novo ícone de "copiar" -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                    <span>Copiar Código PIX</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="bg-blue-50 rounded-lg border border-blue-200 p-6 mb-8">
+            <div class="flex items-center space-x-2 mb-4">
+                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <h3 class="font-semibold text-blue-900">Como pagar:</h3>
+            </div>
+            <ol class="space-y-2 text-blue-800">
+                <li class="flex items-start space-x-2"><span class="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-medium">1</span><span>Abra o aplicativo do seu banco ou carteira digital</span></li>
+                <li class="flex items-start space-x-2"><span class="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-medium">2</span><span>Acesse a área PIX e selecione "Pagar com QR Code"</span></li>
+                <li class="flex items-start space-x-2"><span class="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-medium">3</span><span>Escaneie o QR Code acima ou cole o código PIX</span></li>
+                <li class="flex items-start space-x-2"><span class="flex-shrink-0 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-medium">4</span><span>Confira os dados e confirme o pagamento</span></li>
+            </ol>
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mb-8">
+            <div class="flex items-start space-x-3">
+                <svg class="w-6 h-6 text-yellow-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16c-.77.833.192 2.5 1.732 2.5z"></path></svg>
+                <div>
+                    <h3 class="font-semibold text-yellow-800 mb-2">Importante:</h3>
+                    <ul class="space-y-1 text-yellow-700">
+                        <li>• O pagamento deve ser realizado até o vencimento para evitar multas</li>
+                        <li>• Após o pagamento, seu CPF será regularizado em até 24h úteis</li>
+                        <li>• Guarde o comprovante para eventuais comprovações</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 no-print">
+            <button onclick="generatePDF()" class="flex items-center justify-center space-x-2 px-6 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Gerar DARF em PDF</span></button>
+            <button class="flex items-center justify-center space-x-2 px-6 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg><span>Verificar Pagamento</span></button>
+        </div>
+
+        <div class="text-center text-gray-600 mb-8 no-print">
+            <p class="text-sm">O sistema verifica automaticamente a cada 5 segundos</p>
+            <p class="text-xs text-gray-500">Última verificação: <span id="lastCheck">--:--:--</span></p>
+        </div>
+
+        <div class="bg-green-50 border border-green-200 rounded-lg p-6 mb-8">
+            <div class="flex items-start space-x-3">
+                <svg class="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                <div>
+                    <h3 class="font-semibold text-green-800 mb-2">Pagamento Seguro</h3>
+                    <p class="text-green-700 text-sm">Esta transação está protegida pelo Sistema de Pagamentos do Governo Federal. Todos os dados são criptografados e processados de forma segura.</p>
+                </div>
+            </div>
+        </div>
+
+      
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-4 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><p class="text-center text-gray-600 text-sm">Sistema de Regularização Fiscal - Receita Federal do Brasil</p></div>
+    </footer>
+
+    <!-- Documento DARF Oculto para geração de PDF -->
+    <div id="darfDocument" class="hidden-darf darf-document bg-white p-8">
+        <div class="text-center mb-8">
+            <div class="flex justify-center items-center mb-4"><div class="flex space-x-1"><div class="w-4 h-8 bg-green-500"></div><div class="w-4 h-8 bg-yellow-400"></div><div class="w-4 h-8 bg-blue-500"></div><div class="w-4 h-8 bg-red-500"></div><div class="w-4 h-8 bg-orange-500"></div><div class="w-4 h-8 bg-purple-500"></div></div></div>
+            <div class="text-xs font-semibold text-gray-700 mb-2">GOVERNO FEDERAL</div>
+            <div class="text-xs text-gray-600 mb-4">UNIÃO E RECONSTRUÇÃO</div>
+            <h1 class="text-xl font-bold text-gray-800 mb-2">DARF - Documento de Arrecadação de Receitas Federais</h1>
+            <div class="w-full h-px bg-gray-400"></div>
+        </div>
+        <div class="mb-8">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">Informações Pessoais</h2>
+            <div class="space-y-3">
+                <div class="flex"><span class="font-semibold text-gray-700 w-24">Nome:</span><span id="displayNome" class="text-gray-800"></span></div>
+                <div class="flex"><span class="font-semibold text-gray-700 w-24">CPF:</span><span id="displayCpf" class="text-gray-800"></span></div>
+                <div class="flex"><span class="font-semibold text-gray-700 w-24">Infração:</span><span id="displayInfracao" class="text-gray-800"></span></div>
+                <div class="flex"><span class="font-semibold text-gray-700 w-24">Valor:</span><span id="displayValor" class="text-gray-800"></span></div>
+                <div class="flex"><span class="font-semibold text-gray-700 w-24">Vencimento:</span><span id="displayVencimento" class="text-gray-800"></span></div>
+            </div>
+        </div>
+        <div class="text-center">
+            <h2 class="text-lg font-semibold text-gray-800 mb-6">Pagamento via PIX</h2>
+            <div class="flex justify-center mb-4"><div id="qrcodePDF" class="w-48 h-48 border border-gray-300 flex items-center justify-center bg-gray-50"></div></div>
+            <div class="mt-6">
+                <p class="text-sm font-medium text-gray-700 mb-2">Código PIX:</p>
+                <div class="bg-gray-50 p-3 rounded border text-xs font-mono break-all" id="displayPixCode"></div>
+            </div>
+            <div class="mt-6"><p class="text-sm text-gray-600">Este documento é válido até a data de vencimento.</p></div>
+        </div>
+    </div>
+    
+     <div id="toast-notification" class="bg-gray-800 text-white text-sm font-medium px-4 py-2 rounded-md shadow-lg flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-green-400"><path d="M20 6 9 17l-5-5"></path></svg>
+        <span>PIX Copiado!</span>
+    </div>
+
+   <script>
+    // --- FUNÇÕES AUXILIARES ---
+    function formatCPF(cpf) { if (!cpf) return '...'; return cpf.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4'); }
+    function getInitials(name) { if (!name) return '--'; const p = name.trim().split(' ').filter(Boolean); return p.length > 1 ? (p[0][0] + p[p.length - 1][0]).toUpperCase() : p[0]?.substring(0, 2).toUpperCase() || '--'; }
+    
+    // Função para capturar parâmetros da URL (UTMs)
+    function getUrlParams() {
+        const params = {};
+        new URLSearchParams(window.location.search).forEach((value, key) => {
+            if (key.startsWith('utm_')) {
+                params[key] = value;
+            }
+        });
+        return params;
+    }
+
+    // --- LÓGICA DE VERIFICAÇÃO DE PAGAMENTO ---
+    let statusCheckInterval;
+    let countdownInterval;
+
+    function checkPaymentStatus(transactionId) {
+        if (!transactionId) return;
+        console.log("Verificando status para a transação:", transactionId);
+        updateLastCheck();
+        $.ajax({
+            url: 'payments.php',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({ action: 'check_status', transaction_id: transactionId }),
+            success: function(response) {
+                console.log("Resposta da verificação:", response);
+                if (response.success && response.status === 'paid') {
+                    clearInterval(statusCheckInterval);
+                    clearInterval(countdownInterval);
+                    
+                    const qrCodeContainer = document.getElementById('qrcode');
+                    qrCodeContainer.innerHTML = `
+                        <div class="text-center text-green-600">
+                            <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <h3 class="text-xl font-bold">Pagamento Aprovado!</h3>
+                            <p class="text-sm">Seu CPF será regularizado em breve.</p>
+                        </div>
+                    `;
+                    // Esconde o card de Copia e Cola
+                    $('#copy-button').closest('.bg-white').hide();
+                }
+            },
+            error: function() { console.error("Erro ao verificar o status do pagamento."); }
+        });
+    }
+
+    // --- LÓGICA PRINCIPAL ---
+    document.addEventListener('DOMContentLoaded', function() {
+        const apiResponseString = localStorage.getItem('apiResponse');
+        if (!apiResponseString) {
+            alert("Dados da consulta não encontrados. Redirecionando...");
+            window.location.href = '/index.html';
+            return;
+        }
+        const apiData = JSON.parse(apiResponseString);
+        const userData = apiData.user;
+
+        if (userData) {
+            document.getElementById('header-iniciais').textContent = getInitials(userData.nome);
+            document.getElementById('contributor-nome').textContent = userData.nome;
+            document.getElementById('contributor-cpf').textContent = formatCPF(userData.cpf);
+        }
+        
+        const hoje = new Date();
+        document.getElementById('vencimento-data').textContent = hoje.toLocaleDateString('pt-BR');
+
+        const utmParams = getUrlParams();
+
+        $.ajax({
+            url: 'payments.php',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                action: 'generate_pix',
+                amount: 16139,
+                items: [{ title: 'Regularização de Débito Fiscal', unitPrice: 16139, quantity: 1, tangible: false }],
+                customer: { name: userData.nome, cpf: userData.cpf, phone: "19999999999" },
+                trackingParameters: utmParams
+            }),
+            success: function(response) {
+                if (response) {
+                    document.getElementById('pixCode').value = response.pixCode;
+                    const qrCodeContainer = document.getElementById('qrcode');
+                    qrCodeContainer.innerHTML = '';
+                    new QRCode(qrCodeContainer, { text: response.pixCode, width: 192, height: 192 });
+                    
+                    if(response.valor) {
+                        const valorEmReais = (response.valor / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                        document.getElementById('valor-total').textContent = valorEmReais;
+                    }
+                    startCountdown(15 * 60);
+
+                    const transactionId = response.transaction_id;
+                    localStorage.setItem('lastTransactionId', transactionId);
+                    if (transactionId) {
+                        statusCheckInterval = setInterval(() => checkPaymentStatus(transactionId), 5000);
+                    }
+                } else {
+                    handlePixError(response.message || 'Não foi possível gerar o código PIX.');
+                }
+            },
+            error: function() { handlePixError('Erro de comunicação com o servidor de pagamentos.'); }
+        });
+    });
+
+    function handlePixError(message) {
+        document.getElementById('pixCode').value = "Erro ao gerar o código.";
+        document.getElementById('qrcode').textContent = message;
+        $('#copy-button').prop('disabled', true).addClass('bg-gray-400');
+    }
+
+    function startCountdown(duration) {
+        let timer = duration;
+        const countdownElement = document.getElementById('countdown');
+        function update() {
+            const minutes = Math.floor(timer / 60);
+            let seconds = timer % 60;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            countdownElement.textContent = `${minutes}:${seconds}`;
+            if (--timer < 0) {
+                clearInterval(countdownInterval);
+                countdownElement.textContent = "Expirado";
+            }
+        }
+        update();
+        countdownInterval = setInterval(update, 1000);
+    }
+
+    function copyPixCode() {
+        const pixCodeInput = document.getElementById('pixCode');
+        navigator.clipboard.writeText(pixCodeInput.value).then(() => {
+            const toast = document.getElementById('toast-notification');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        });
+    }
+
+    function updateLastCheck() {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        document.getElementById('lastCheck').textContent = timeString;
+    }
+
+    async function generatePDF() {
+        const { jsPDF } = window.jspdf;
+        try {
+            document.getElementById('displayNome').textContent = document.getElementById('contributor-nome').textContent;
+            document.getElementById('displayCpf').textContent = document.getElementById('contributor-cpf').textContent;
+            document.getElementById('displayInfracao').textContent = 'INF-2025-RF-710056';
+            document.getElementById('displayValor').textContent = document.getElementById('valor-total').textContent;
+            document.getElementById('displayVencimento').textContent = document.getElementById('vencimento-data').textContent;
+            const pixCode = document.getElementById('pixCode').value;
+            document.getElementById('displayPixCode').textContent = pixCode;
+            
+            const qrcodePDFContainer = document.getElementById('qrcodePDF');
+            qrcodePDFContainer.innerHTML = '';
+            new QRCode(qrcodePDFContainer, { text: pixCode, width: 192, height: 192 });
+
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            const darfElement = document.getElementById('darfDocument');
+            darfElement.style.position = 'static';
+            darfElement.style.left = 'auto';
+            darfElement.style.top = 'auto';
+            darfElement.style.visibility = 'visible';
+            
+            const canvas = await html2canvas(darfElement, { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff', width: darfElement.offsetWidth, height: darfElement.offsetHeight });
+            
+            darfElement.style.position = 'absolute';
+            darfElement.style.left = '-9999px';
+            darfElement.style.top = '-9999px';
+            darfElement.style.visibility = 'hidden';
+            
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const imgData = canvas.toDataURL('image/png');
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = pdf.internal.pageSize.getHeight();
+            const imgWidth = canvas.width;
+            const imgHeight = canvas.height;
+            const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+            const imgX = (pdfWidth - imgWidth * ratio) / 2;
+            const imgY = 0;
+            
+            pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth * ratio, imgHeight * ratio);
+            pdf.save(`DARF-${document.getElementById('contributor-cpf').textContent}.pdf`);
+            
+        } catch (error) {
+            console.error('Erro ao gerar PDF:', error);
+            alert('Erro ao gerar PDF. Tente novamente.');
+        }
+    }
+</script>
+
+</body>
+</html>

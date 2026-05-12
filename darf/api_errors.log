@@ -1,0 +1,2 @@
+Erro na requisição para https://api.utmify.com.br/api-credentials/orders:  | HTTP: 404 | Resposta: {"OK":false,"data":{"type":"API_CREDENTIAL"},"result":"ERROR","statusCode":404,"message":"API_CREDENTIAL_NOT_FOUND"}
+Erro na requisição para https://api.utmify.com.br/api-credentials/orders:  | HTTP: 404 | Resposta: {"OK":false,"data":{"type":"API_CREDENTIAL"},"result":"ERROR","statusCode":404,"message":"API_CREDENTIAL_NOT_FOUND"}

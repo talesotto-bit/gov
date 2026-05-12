@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processando DARF - Sistema de Consulta Fiscal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes spin { to { transform: rotate(360deg ); } }
+        @keyframes pulse-icon { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .animate-spin { animation: spin 1.5s linear infinite; }
+        .animate-pulse-icon { animation: pulse-icon 2s ease-in-out infinite; }
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+    </style>
+    <script>
+  window.googlePixelId = "68cf01842072cd92523cb1f0";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf14f57e59baa4bfa823c0";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf15227508786992c26447";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf155bf73a5ec19a8b7090";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf15c1d24a1f195565500a";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf15f99f0c654791366a26";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf16407e59baa4bfad5ee5";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+
+
+<script>
+  window.googlePixelId = "68cf3d99eebe9df3b06eb001";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js");
+  document.head.appendChild(a);
+</script>
+</head>
+<body class="bg-gradient-to-b from-white to-blue-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
+            <div class="flex items-center overflow-hidden">
+                <a class="flex items-center flex-shrink-0" href="/"><img src="https://www.gov.br/++theme++padrao_govbr/img/govbr-logo-large.png" alt="gov.br" class="h-5 sm:h-6"></a>
+                <div class="ml-2 pl-2 sm:ml-4 sm:pl-4 border-l border-gray-300 min-w-0">
+                    <h1 class="text-xs sm:text-sm font-medium text-gray-900">Meu Imposto de Renda</h1>
+                    <p class="text-xs text-gray-600">Receita Federal</p>
+                </div>
+            </div>
+            <div class="flex items-center">
+                <button class="p-1 sm:p-2 text-gray-600 hover:text-gray-900 relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 sm:w-5 sm:h-5"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-col max-w-4xl mx-auto items-center justify-center min-h-screen pt-14 px-4">
+        
+        <div class="my-6 relative">
+            <div class="w-16 h-16 border-t-4 border-b-4 mx-auto border-blue-600 border-solid rounded-full animate-spin"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-blue-600 animate-pulse-icon"><rect width="20" height="12" x="2" y="6" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+            </div>
+        </div>
+
+        <div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 text-center">Processando Documento de Arrecadação</h1>
+            <p class="text-gray-600 mt-2 text-center max-w-md mx-auto">Preparando DARF para a infração RF710056</p>
+        </div>
+
+        <div class="flex gap-2 mb-8 mt-6 flex-wrap justify-center">
+            <span class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs sm:text-sm font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-blue-600"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Conexão Segura</span>
+            <span class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-green-100 text-green-700 text-xs sm:text-sm font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-green-600"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>Verificação Completa</span>
+            <span class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-purple-100 text-purple-700 text-xs sm:text-sm font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-purple-600"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Documento Oficial</span>
+        </div>
+
+        <!-- Cards de Etapa -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 w-full max-w-4xl mt-6">
+            <!-- Step 1 -->
+            <div id="step-1" class="rounded-lg shadow-sm p-4 transition-all duration-300 border bg-gray-100 border-gray-200">
+                <div class="flex items-start gap-3">
+                    <div class="icon-container flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-all bg-gray-200 text-gray-500">
+                        <svg class="icon-initial w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></svg>
+                        <svg class="icon-loading hidden w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        <svg class="icon-check hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+                    </div>
+                    <div><h2 class="text-sm font-semibold text-gray-800">Validação de Dados</h2><p class="text-xs text-gray-500 mt-1">Verificando informações cadastrais</p></div>
+                </div>
+            </div>
+            <!-- Step 2 -->
+            <div id="step-2" class="rounded-lg shadow-sm p-4 transition-all duration-300 border bg-gray-100 border-gray-200">
+                <div class="flex items-start gap-3">
+                    <div class="icon-container flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-all bg-gray-200 text-gray-500">
+                        <svg class="icon-initial w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                        <svg class="icon-loading hidden w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        <svg class="icon-check hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+                    </div>
+                    <div><h2 class="text-sm font-semibold text-gray-800">Conexão Segura</h2><p class="text-xs text-gray-500 mt-1">Estabelendo conexão com a Receita Federal</p></div>
+                </div>
+            </div>
+            <!-- Step 3 -->
+            <div id="step-3" class="rounded-lg shadow-sm p-4 transition-all duration-300 border bg-gray-100 border-gray-200">
+                <div class="flex items-start gap-3">
+                    <div class="icon-container flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-all bg-gray-200 text-gray-500">
+                        <svg class="icon-initial w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                        <svg class="icon-loading hidden w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        <svg class="icon-check hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+                    </div>
+                    <div><h2 class="text-sm font-semibold text-gray-800">Processamento</h2><p class="text-xs text-gray-500 mt-1">Gerando documento de arrecadação</p></div>
+                </div>
+            </div>
+            <!-- Step 4 -->
+            <div id="step-4" class="rounded-lg shadow-sm p-4 transition-all duration-300 border bg-gray-100 border-gray-200">
+                <div class="flex items-start gap-3">
+                    <div class="icon-container flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-all bg-gray-200 text-gray-500">
+                        <svg class="icon-initial w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>
+                        <svg class="icon-loading hidden w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        <svg class="icon-check hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+                    </div>
+                    <div><h2 class="text-sm font-semibold text-gray-800">Finalização</h2><p class="text-xs text-gray-500 mt-1">Preparando código de pagamento</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card de Valor e Mensagem de Status (inicialmente ocultos ) -->
+        <div id="final-section" class="mt-8 w-full max-w-md mx-auto opacity-0 transition-opacity duration-500">
+            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                <div class="flex items-center justify-between mb-3">
+                    <p class="text-sm font-medium text-gray-500">Valor do DARF</p>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-gray-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <p class="text-3xl font-bold text-green-600">R$&nbsp;161,39</p>
+                <div class="mt-4 pt-4 border-t">
+                    <p id="darf-nome" class="text-sm font-medium text-gray-700">Carregando...</p>
+                    <p id="darf-cpf" class="text-xs text-gray-500">...</p>
+                </div>
+            </div>
+            <div class="mt-6 text-center text-xs text-gray-500 flex items-center gap-1 justify-center">
+                <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                Aguarde, redirecionando para o pagamento...
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function( ) {
+            // --- 1. PREENCHER DADOS DO USUÁRIO ---
+            const apiResponseString = localStorage.getItem('apiResponse');
+            if (!apiResponseString) {
+                alert("Dados da consulta não encontrados. Redirecionando para o início.");
+                window.location.href = 'index.html';
+                return;
+            }
+            const apiData = JSON.parse(apiResponseString);
+            const userData = apiData.user;
+
+            function formatCPF(cpf) { if (!cpf) return '...'; return cpf.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4'); }
+            
+            if (userData) {
+                document.getElementById('darf-nome').textContent = userData.nome;
+                document.getElementById('darf-cpf').textContent = formatCPF(userData.cpf);
+            }
+
+            // --- 2. LÓGICA DA ANIMAÇÃO EM ETAPAS ---
+            const steps = ['step-1', 'step-2', 'step-3', 'step-4'];
+
+            async function processSingleStep(stepId) {
+                return new Promise(resolve => {
+                    const stepElement = document.getElementById(stepId);
+                    const iconContainer = stepElement.querySelector('.icon-container');
+                    const iconInitial = stepElement.querySelector('.icon-initial');
+                    const iconLoading = stepElement.querySelector('.icon-loading');
+                    const iconCheck = stepElement.querySelector('.icon-check');
+
+                    // a) Inicia o carregamento
+                    iconInitial.classList.add('hidden');
+                    iconLoading.classList.remove('hidden');
+                    iconContainer.classList.remove('bg-gray-200', 'text-gray-500');
+                    iconContainer.classList.add('bg-blue-100', 'text-blue-600');
+                    stepElement.classList.remove('bg-gray-100', 'border-gray-200');
+                    stepElement.classList.add('bg-blue-50', 'border-blue-300', 'shadow-md');
+
+                    // b) Simula o tempo de processamento (2 segundos)
+                    setTimeout(() => {
+                        // c) Finaliza a etapa
+                        iconLoading.classList.add('hidden');
+                        iconCheck.classList.remove('hidden');
+                        iconContainer.classList.remove('bg-blue-100', 'text-blue-600');
+                        iconContainer.classList.add('bg-green-100', 'text-green-600');
+                        stepElement.classList.remove('bg-blue-50', 'border-blue-300', 'shadow-md');
+                        stepElement.classList.add('bg-green-50', 'border-green-200');
+                        resolve(); // Resolve a promise para o próximo passo começar
+                    }, 2000); // 2 segundos de loading por etapa
+                });
+            }
+
+            async function runAllSteps() {
+                for (const stepId of steps) {
+                    await processSingleStep(stepId);
+                }
+
+                // Mostra a seção final
+                document.getElementById('final-section').classList.remove('opacity-0');
+                document.getElementById('final-section').classList.add('fade-in');
+
+                // --- 3. FINALIZAÇÃO E REDIRECIONAMENTO ---
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                const currentParams = window.location.search;
+                window.location.href = 'darf-documento.html' + currentParams;
+            }
+
+            // Inicia todo o processo
+            runAllSteps();
+        });
+    </script>
+</body>
+</html>
